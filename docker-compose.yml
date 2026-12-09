@@ -4,10 +4,10 @@ services:
     container_name: adguardhome
     restart: unless-stopped
     ports:
-      - "53:53/tcp"       # DNS
-      - "53:53/udp"       # DNS
-      - "3000:3000/tcp"   # first-run setup wizard
-      - "8080:80/tcp"     # admin dashboard
+      - "0.0.0.0:53:53/tcp"      # DNS (IPv4 only - Docker bypasses ufw)
+      - "0.0.0.0:53:53/udp"
+      - "0.0.0.0:8080:80/tcp"    # admin dashboard
+      # - "0.0.0.0:3000:3000/tcp"  # uncomment for the first-run setup wizard only
     volumes:
       - ./work:/opt/adguardhome/work
       - ./conf:/opt/adguardhome/conf
