@@ -1,0 +1,7 @@
+# AdGuard Home runtime data and config (contains the admin password hash and query logs)
+work/
+conf/
+
+# Never commit network configs containing Wi-Fi passwords
+*.netplan.yaml
+00-installer-config.yaml
