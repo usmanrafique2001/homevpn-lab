@@ -86,14 +86,14 @@ Compared the ED25519 host key fingerprint offered on first connection with the o
 ## Security notes
 
 - No inbound ports are open on the home router. Access to the server is only over the tailnet or the local network.
-- SSH uses a strong password for now. Moving to key-only authentication is on the to-do list.
+- SSH is key-only (ED25519). Password, keyboard-interactive and root logins are disabled in `/etc/ssh/sshd_config.d/10-hardening.conf`, named `10-` so it takes priority over Ubuntu's `50-cloud-init.conf`. Verified in the auth log: `Accepted password` for the one-time key copy, then `Accepted publickey` with the matching key fingerprint. A forced password attempt now fails with `Permission denied (publickey)`.
 - AdGuard's query log records every DNS lookup made by every device. Anyone else using the service should know this, and log retention can be reduced or logging turned off.
 - AdGuard's config directory holds the admin password hash, so `conf/` and `work/` are excluded from this repository ([.gitignore](.gitignore)).
 - Identifying details have been left out: public IPs, Wi-Fi names, router credentials and the tailnet name.
 
 ## Possible next steps
 
-- SSH key-only authentication, and `ufw` limiting SSH to the LAN and tailnet
+- `ufw` limiting SSH to the LAN and tailnet
 - Unattended security upgrades
 - A DHCP reservation on the router so the server's LAN IP never changes
 - Exporting AdGuard query statistics for analysis
