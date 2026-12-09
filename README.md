@@ -88,14 +88,14 @@ Compared the ED25519 host key fingerprint offered on first connection with the o
 - No inbound ports are open on the home router. Access to the server is only over the tailnet or the local network.
 - SSH is key-only (ED25519). Password, keyboard-interactive and root logins are disabled in `/etc/ssh/sshd_config.d/10-hardening.conf`, named `10-` so it takes priority over Ubuntu's `50-cloud-init.conf`. Verified in the auth log: `Accepted password` for the one-time key copy, then `Accepted publickey` with the matching key fingerprint. A forced password attempt now fails with `Permission denied (publickey)`.
 - Host firewall (`ufw`): incoming traffic is denied by default, and only the `tailscale0` interface and SSH from the home LAN are allowed. Docker-published ports bypass `ufw`, so AdGuard's ports are bound to IPv4 only (`0.0.0.0:`) in the compose file. The server has a public IPv6 address, and without this Docker would also listen on IPv6, which CGNAT does not protect. The exit node was re-tested on mobile data with the firewall enabled.
+- Automatic security updates via `unattended-upgrades`, with an automatic 4am reboot when a kernel update needs one. Tailscale comes from its own repository, which unattended-upgrades ignores, so Tailscale's own auto-update is enabled separately.
+- The router's IPv6 firewall blocks unsolicited inbound IPv6, and a DHCP reservation keeps the server at a fixed LAN address.
 - AdGuard's query log records every DNS lookup made by every device. Anyone else using the service should know this, and log retention can be reduced or logging turned off.
 - AdGuard's config directory holds the admin password hash, so `conf/` and `work/` are excluded from this repository ([.gitignore](.gitignore)).
 - Identifying details have been left out: public IPs, Wi-Fi names, router credentials and the tailnet name.
 
 ## Possible next steps
 
-- Unattended security upgrades
-- A DHCP reservation on the router so the server's LAN IP never changes
 - Exporting AdGuard query statistics for analysis
 
 ## What I learned
